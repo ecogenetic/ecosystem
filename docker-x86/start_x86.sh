@@ -13,5 +13,5 @@ docker compose --env-file .env -f docker-compose_x86.yaml pull
 docker compose --env-file .env -f docker-compose_x86.yaml up -d 
 
 echo ""
-echo "ecosystem.Ai services started successfully on x86 platform. Workench is available at http://localhost."
+echo "ecosystem.Ai services started successfully on x86 platform. Workbench is available at http://localhost:5270."
 echo "To stop the services, run stop_dev.sh script."

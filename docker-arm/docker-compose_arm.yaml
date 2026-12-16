@@ -1,7 +1,7 @@
 services:
-  ecosystem-workbench:
-    image: ecosystemai/ecosystem-workbench:arm64
-    container_name: ecosystem-workbench
+  ecosystem-workbench2:
+    image: ecosystemai/ecosystem-workbench2:latest
+    container_name: ecosystem-workbench2
     restart: unless-stopped
     environment:
       IP: ${SERVER_IP}
@@ -9,7 +9,7 @@ services:
     networks:
       - ecosystem
     ports:
-      - "80:80"
+      - "5270:5270"
     depends_on:
       ecosystem-server:
         condition: service_healthy
