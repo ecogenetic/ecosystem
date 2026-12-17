@@ -1,15 +1,19 @@
 services:
-  ecosystem-workbench:
-    image: ecosystemai/ecosystem-workbench:arm64
-    container_name: ecosystem-workbench
+  ecosystem-workbench2:
+    image: ecosystemai/ecosystem-workbench2:latest
+    container_name: ecosystem-workbench2
     restart: unless-stopped
     environment:
+      # Workbench 2 reaches the Server at ECOSYSTEM_SERVER (image default: http://localhost:3002).
+      ECOSYSTEM_SERVER: http://ecosystem-server:3001
+      H2O_URL: http://ecosystem-server:54321
+      # IP and PORT are kept from the previous Workbench image; Workbench 2 does not read them.
       IP: ${SERVER_IP}
       PORT: "3001"
     networks:
       - ecosystem
     ports:
-      - "80:80"
+      - "5270:5270"
     depends_on:
       ecosystem-server:
         condition: service_healthy
@@ -23,6 +27,13 @@ services:
     environment:
       MASTER_KEY: ${ECOSYSTEM_API_KEY}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
+      # Optional. Leave blank to keep the defaults. Left blank, a variable is not passed to the container.
+      # INITIAL_PASSWORD: initial admin password.
+      INITIAL_PASSWORD:
+      # USER_EMAIL: registration email SMTP settings, a single JSON object (see the developer docs).
+      USER_EMAIL:
+      # ECOSYSTEM_PROP_FILE: path to an alternative ecosystem.properties file.
+      ECOSYSTEM_PROP_FILE:
       IP: ${SERVER_IP}
       PORT: 3001
       CLI_SETTINGS: -Dserver.port=3001
