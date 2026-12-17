@@ -5,6 +5,7 @@ services:
     environment:
       # Workbench 2 reaches the Server at ECOSYSTEM_SERVER (image default: http://localhost:3002).
       ECOSYSTEM_SERVER: http://ecosystem-server:3001
+      H2O_URL: http://ecosystem-server:54321
       # IP and PORT are kept from the previous Workbench image; Workbench 2 does not read them.
       IP: http://localhost
       PORT: 3001
