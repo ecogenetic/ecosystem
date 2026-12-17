@@ -1,3 +1,7 @@
 DATA_PATH=c:/data
 OPENAI_API_KEY=
 ECOSYSTEM_API_KEY=
+# Optional server settings. Uncomment and fill in to use; leave blank to keep the defaults.
+# INITIAL_PASSWORD=
+# USER_EMAIL=
+# ECOSYSTEM_PROP_FILE=
